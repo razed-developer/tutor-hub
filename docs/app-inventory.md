@@ -9,6 +9,7 @@ This file tracks the version of each independent application **deployed through 
 | `multiplication` | To verify | Unknown | Not verified | Existing packaged app |
 | `ridiculous` | To verify | Unknown | Not verified | Existing packaged app |
 | `story-symphony` | To verify | Unknown | Not verified | Existing packaged app |
+| `razedanimator` | [razed-developer/razedanimator](https://github.com/razed-developer/razedanimator) | Local working-tree V1 snapshot (not yet committed to source repository) | Not yet browser-verified on Pages | React/Vite static bundle; `/apps/razedanimator/`; packaged 2026-12-01. Bundled tool is visible in Tools independently of D1; verify popup Help, IndexedDB/local storage, export and downloads on preview. |
 | STEM Figures collection | [teacher.dev upstream](https://github.com/teacherdotdev/stem-figures) | Not yet deployed | Not yet deployed | Planned; preserve Apache-2.0 notices and teacher.dev credit |
 
 When updating a row, record the exact upstream tag/commit, build command, expected `/apps/<slug>/` base path, test result, and preview URL in a short note or linked PR. Keep separate source repositories independent of Tutor Hub.

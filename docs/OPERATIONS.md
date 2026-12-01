@@ -77,3 +77,12 @@ Preferred destination pattern: `/apps/stem-math/`, `/apps/stem-biology/`, etc. P
 - [ ] Admin endpoints remain protected.
 - [ ] Third-party attribution and license notices are retained.
 - [ ] App inventory and update notes match what is deployed.
+
+## RazedAnimator (bundled educational animation tool)
+
+- Compiled standalone build: `public/apps/razedanimator/` (HTML, versioned JS/CSS, SVG icon and card art).
+- Public tool URL: `/apps/razedanimator/`. Bundled Tools catalogue card is provided in `src/App.tsx`, independently of the mutable D1 items, with duplicate suppression by item ID or URL.
+- Editable source remains in `razed-developer/razedanimator`; do not edit minified JavaScript in Tutor Hub.
+- Bundled snapshot was compiled from the current local working tree on 2026-12-01; upstream source was not yet committed/tagged. A source commit/release pin should precede future updates.
+- Before shipping verify the app in a Cloudflare Pages preview, including editor toolbar, multiple drawing layers, clip-length nudging, transform/keyframes, reloading with local project persistence, PNG/project export, and the detachable Help window (popup policy).
+- The D1 admin catalogue editor does not manage this built-in card. To remove it, edit `bundledTools` in the Hub source; do not delete unrelated D1 records.

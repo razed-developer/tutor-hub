@@ -7,6 +7,13 @@ type HubView='game'|'tool'
 
 const emptyDraft:Draft={name:'',url:'',image:'',type:'game',enabled:true,sortOrder:0}
 const fallbackItems:HubItem[]=[{id:'cat-burglar',name:'C-A-T Burglar',url:'#',image:'',type:'game',enabled:true,sortOrder:1}]
+/** Built-in tools are deployed as static apps and remain available if D1 is offline. */
+const bundledTools:HubItem[]=[{id:'built-in-razedanimator',name:'RazedAnimator',url:'/apps/razedanimator/',image:'/apps/razedanimator/tool-card.svg',type:'tool',enabled:true,sortOrder:50}]
+const withBundledTools=(catalogue:HubItem[]):HubItem[]=>[
+ ...catalogue,
+ ...bundledTools.filter(tool=>!catalogue.some(item=>item.id===tool.id||item.url.replace(/\/$/,'')===tool.url.replace(/\/$/,''))),
+]
+
 const appearsIn=(type:ItemType,view:HubView)=>type==='link'||type===view
 const placementLabel=(type:ItemType)=>type==='link'?'Games + Tools':type==='game'?'Games':'Tools'
 const setPlacement=(draft:Draft,place:HubView,checked:boolean):Draft=>{
@@ -17,9 +24,9 @@ const setPlacement=(draft:Draft,place:HubView,checked:boolean):Draft=>{
 }
 
 function PublicHub(){
- const[items,setItems]=useState<HubItem[]>(fallbackItems)
+ const[items,setItems]=useState<HubItem[]>(withBundledTools(fallbackItems))
  const[view,setView]=useState<HubView>('game')
- useEffect(()=>{fetch('/api/items').then(r=>r.ok?r.json():Promise.reject()).then(setItems).catch(()=>undefined)},[])
+ useEffect(()=>{fetch('/api/items').then(r=>r.ok?r.json():Promise.reject()).then((catalogue:HubItem[])=>setItems(withBundledTools(catalogue))).catch(()=>undefined)},[])
  const visible=items.filter(i=>i.enabled&&appearsIn(i.type,view)).sort((a,b)=>a.sortOrder-b.sortOrder)
  return <main className="hub-shell"><div className="geo geo-one"/><div className="geo geo-two"/><div className="geo geo-three"/><div className="geo geo-four"/><div className="dot-field dots-left"/><div className="dot-field dots-right"/><section className="hub"><header className="hub-header"><div className="compass" aria-hidden="true">✦</div><h1>TUTOR HUB</h1><p>LEARN <b>✦</b> EXPLORE <b>✦</b> PLAY <b>✦</b> GROW</p></header><nav className="hub-switch" aria-label="Choose games or tools"><button className={view==='game'?'active':''} onClick={()=>setView('game')}><span aria-hidden="true">♟</span> Games</button><button className={view==='tool'?'active':''} onClick={()=>setView('tool')}><span aria-hidden="true">◆</span> Tools</button></nav><section className="card-grid" aria-label={view==='game'?'Games':'Tools'}>{visible.map(item=><a className="hub-card" key={item.id} href={item.url} target={item.url.startsWith('http')?'_blank':undefined} rel="noreferrer">{item.image?<img src={item.image} alt=""/>:<div className="card-placeholder" aria-hidden="true">{item.name.slice(0,1)}</div>}<span>{item.name}</span></a>)}</section>{!visible.length&&<p className="empty-state">No {view==='game'?'games':'tools'} here yet.</p>}<footer className="hub-footer"><span/>EVERY EXPERT WAS ONCE A <strong>BEGINNER</strong><span/></footer></section></main>
 }
