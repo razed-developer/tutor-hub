@@ -1,3 +1,9 @@
+> **LEGACY / RETIRED DEVELOPMENT REPOSITORY (December 2026)**
+>
+> This repository is no longer the source of the live [Tutor-Razed Hub](https://tutor-razed-hub.pages.dev/). The current implementation is maintained in the approved local **Sphynx workspace**, under `sphynx-hub/`, with a new Git workspace checkpoint on branch `main`. The intended replacement GitHub repository is `razed-developer/sphynx-hub` (remote creation/push still pending). Do not deploy this repository over the live site, merge its obsolete RazedAnimator PR, or assume the old catalogue schema matches production.
+>
+> **Historical content and Git branches are intentionally retained.** Archive this GitHub repository only after verifying that the new remote is online and the Sphynx source is backed up.
+
 # Tutor Hub Worksheet Studio
 
 A React + Vite + TypeScript foundation for generating printable and digitally writable math worksheets.
